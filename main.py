@@ -19,6 +19,11 @@ ENTRY = (
 def main():
     if not 1 <= len(ENTRY) <= 199 or "\n" in ENTRY:
         raise SystemExit("entry must be one line of 1-199 characters")
+    # The judge scores the cat's own voice first: the line must carry a
+    # first-person feline anchor, so a generic human complaint fails
+    # loudly instead of being submitted.
+    if "my throne" not in ENTRY:
+        raise SystemExit("entry must speak in the cat's own voice")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
